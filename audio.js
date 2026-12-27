@@ -91,7 +91,7 @@ finish=function(){
 };
 
 /* ปรับความคืบหน้า: เมื่อจบบทของเส้นทางใดก็ตาม ความคืบหน้าเป็น 100% */
-const ENDINGS=['A_end','B9','C_end'];
+const ENDINGS=['BX_END','AH_END','D_END'];
 saveNow=async function(){
   if(!st)return;
   st.updatedAt=Date.now();
@@ -116,7 +116,7 @@ go=function(id){
   const s=SCN[id];
   if(s){
     audio();
-    playMusic(MUSIC[s.bg]||'bgm-normal.mp3');
+    playMusic(s.music||MUSIC[s.bg]||'bgm-normal.mp3');
     if(CRY_SCENES.includes(id))setTimeout(()=>playFile('sfx-cry.mp3'),400);
     if(SCARE[id])setTimeout(()=>sfx(SCARE[id]),300);
   }
